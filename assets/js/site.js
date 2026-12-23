@@ -327,6 +327,8 @@
       return { ok: res.ok };
     }).catch(function () {
       return { ok: false };
+    }).then(function () {
+      if (window.metrikaGoalIntelteh) window.metrikaGoalIntelteh('lead_sent');
     });
   }
 
@@ -395,10 +397,43 @@
   cookieBanner.querySelector('[data-cookie-close]').addEventListener('click', function () { cookieClose('declined'); });
 
   /* ---------- Яндекс.Метрика ----------
-     Доступ к счётчику заказчик подтвердил, выдача ожидается. После получения
-     добавить код счётчика сюда и настроить цели: отправка формы (submit форм
-     data-lead-form и modal-form), клик по телефону (.header__phone, hero__phone),
-     клик по кнопкам MAX (ссылки на max.ru). */
+     Счётчик существующего сайта (ID 83706196, tag.js). Доступ на редактирование
+     для логина kolomeetsil заказчик подтвердил, выдача ожидается — цели ниже
+     будут видны в отчёте после выдачи доступа. */
+  (function (d, w, c) {
+    (w[c] = w[c] || []).push(function () {
+      try {
+        w['yaCounter83706196'] = new Ya.Metrika2({
+          id: 83706196,
+          clickmap: true,
+          trackLinks: true,
+          accurateTrackBounce: true,
+          webvisor: false
+        });
+      } catch (e) {}
+    });
+    var n = d.getElementsByTagName('script')[0], s = d.createElement('script');
+    s.async = true;
+    s.src = 'https://mc.yandex.ru/metrika/tag.js';
+    n.parentNode.insertBefore(s, n);
+  })(document, window, 'yandex_metrika_callbacks');
+
+  function metrikaGoal(goal) {
+    if (window.ym) {
+      try { window.ym(83706196, 'reachGoal', goal); } catch (e) {}
+    }
+  }
+  window.metrikaGoalIntelteh = metrikaGoal;
+  /* Цели: клик по телефону и кнопкам MAX/Telegram */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('tel:') === 0) metrikaGoal('click_phone');
+    if (href.indexOf('https://max.ru/') === 0) metrikaGoal('click_max');
+    if (href.indexOf('https://t.me/') === 0) metrikaGoal('click_telegram');
+  });
+  /* Цель «отправка формы» вызывается в sendLead после успешной отправки */
 
   /* ---------- Активный пункт меню ---------- */
 

@@ -1,0 +1,30 @@
+старый адрес;новый адрес;примечание
+/index.html;/;главная
+/about.html;/o-kompanii/;
+/kontakty.html;/kontakty/;
+/garantiy.html;/o-kompanii/;уточнить у заказчика
+/litsenzii-i-sertifikaty.html;/o-kompanii/;документы в галерее «О компании»
+/otzyvy.html;/o-kompanii/;
+/tahografiya.html;/resheniya/takhografiya/;
+/dopog.html;/resheniya/dopog/;
+/navigaciya.html;/resheniya/monitoring/;
+/agronavigaciya.html;/resheniya/agro-i-bespilotniki/;
+/videonablyudenie.html;/resheniya/passazhirskie-perevozki/;уточнить
+/vneseniye-izmeneniy-v-konstruktsiyu-ts.html;/resheniya/izmeneniya-konstrukcii/;
+/uslugi.html;/resheniya/;
+/gvakb.html;/oborudovanie/oborudovanie-dlya-dopog/;ГВ АКБ
+/uos.html;/oborudovanie/oborudovanie-dlya-dopog/;УОС
+/pr1.html;/oborudovanie/terminaly-i-datchiki/;карточка pr1
+/pp-rf-no-2216.html;/poleznoe/pp-rf-no-2216/;
+/pp-rf-no1701.html;/trebovaniya/;
+/poleznaya-informaciya.html;/poleznoe/;
+/poleznaya-informaciya/post/chto-takoe-tahograf-i-dlya-chego-on-nuzhen.html;/poleznoe/chto-takoe-takhograf/;
+/poleznaya-informaciya/post/funkcii-agronavigatora-dlya-obrabotki-polej.html;/poleznoe/agronavigator-dlya-poley/;
+/voprosy-i-otvety.html;/resheniya/;уточнить
+/novosti.html;/poleznoe/;новости не переносятся (п. 5.9)
+/novosti/p/*.html;/poleznoe/;пагинация новостей
+/novosti/post/*.html;/poleznoe/;перепечатки не переносятся; собственные инфоповоды позже в «О компании»
+/otopiteli-i-predpuskovye-nagrevateli.html;/;раздел удалён (п. 4)
+/abs.html;/;удалена
+/aktsiya.html;/;удалена
+/user.html;/;личный кабинет удалён

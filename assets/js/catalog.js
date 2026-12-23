@@ -398,7 +398,10 @@
 
   function photoHtml(p, alt) {
     if (p.img) {
-      return '<img src="' + ROOT + p.img + '" alt="' + esc(alt) + '" loading="lazy" width="960" height="540">';
+      var webp = p.img.replace(/\.jpg$/, '.webp');
+      return '<picture>' +
+        '<source srcset="' + ROOT + webp + '" type="image/webp">' +
+        '<img src="' + ROOT + p.img + '" alt="' + esc(alt) + '" loading="lazy" width="960" height="540"></picture>';
     }
     return '<div style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:120px;color:#4F5B66;font-size:13px;text-align:center;padding:12px">' +
       '<span>Фото оборудования<br><span class="placeholder-note">предоставляет заказчик</span></span></div>';
