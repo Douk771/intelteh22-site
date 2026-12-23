@@ -46,7 +46,7 @@
         </div>
 
         <div class="hub-grid">
-          <article class="card hub-card">
+          <article data-types="gruzovye opasnye passazhirskie" class="card hub-card">
             <h3>Тахографы</h3>
             <p class="hub-card__meta">Грузовые · пассажирские · опасные грузы</p>
             <p class="card__text">Установка и применение тахографов регулируются приказами Минтранса № 438, 440 и 160; для мастерских — приказ № 320 с изменениями, внесёнными приказом № 401. Приказы 438 и 440 действуют до 01.03.2027.</p>
@@ -57,7 +57,7 @@
             </div>
           </article>
 
-          <article class="card hub-card">
+          <article data-types="opasnye" class="card hub-card">
             <h3>ДОПОГ</h3>
             <p class="hub-card__meta">Опасные грузы</p>
             <p class="card__text">Перевозка опасных грузов по ДОПОГ гл. 9 и ПП РФ № 969: УОС, главный выключатель АКБ, маяки, видеонаблюдение. Ответственность — ст. 12.21.2 КоАП.</p>
@@ -68,7 +68,7 @@
             </div>
           </article>
 
-          <article class="card hub-card">
+          <article data-types="opasnye passazhirskie" class="card hub-card">
             <h3>ПП РФ № 2216 — аппаратура спутниковой навигации (АСН)</h3>
             <p class="hub-card__meta">Опасные грузы</p>
             <p class="card__text">Обязательная установка АСН для перевозчиков опасных грузов. Проверить работу оборудования можно в личном кабинете АО «ГЛОНАСС».</p>
@@ -79,7 +79,7 @@
             </div>
           </article>
 
-          <article class="card hub-card">
+          <article data-types="gruzovye passazhirskie" class="card hub-card">
             <h3>ПП РФ № 1378 — системы позиционирования</h3>
             <p class="hub-card__meta">Грузовые · пассажирские</p>
             <p class="card__text">Требования к системам позиционирования для отдельных категорий перевозок. Комплектуем транспорт и подключаем платформы мониторинга.</p>
@@ -89,7 +89,7 @@
             </div>
           </article>
 
-          <article class="card hub-card">
+          <article data-types="passazhirskie opasnye" class="card hub-card">
             <h3>ПП РФ № 969 — видеонаблюдение</h3>
             <p class="hub-card__meta">Пассажирские · опасные грузы</p>
             <p class="card__text">Обязательное видеонаблюдение для отдельных категорий пассажирских перевозок и перевозки опасных грузов. Устанавливаем готовые комплекты.</p>
@@ -99,7 +99,7 @@
             </div>
           </article>
 
-          <article class="card hub-card">
+          <article data-types="agro" class="card hub-card">
             <h3>ПП РФ № 1701 — идентификация БВС</h3>
             <p class="hub-card__meta">Агро · все владельцы БВС</p>
             <p class="card__text">С 1 марта 2026 года беспилотники обязаны передавать данные в систему ЭРА-ГЛОНАСС через сервис «Небо». Оснащаем существующие БВС оборудованием удалённой идентификации.</p>
@@ -110,7 +110,7 @@
             </div>
           </article>
 
-          <article class="card hub-card">
+          <article data-types="gruzovye" class="card hub-card">
             <h3>Весогабаритный контроль</h3>
             <p class="hub-card__meta">Грузовые</p>
             <p class="card__text">Камеры АПВГК фиксируют превышение массы и нагрузки на ось без остановки. Постановление приходит собственнику ТС. Ст. 12.21.1 КоАП.</p>
@@ -157,5 +157,24 @@
   <div data-site-footer></div>
   <div id="lead-modal-host"></div>
   <script src="../assets/js/site.js" defer></script>
+<script>
+(function () {
+  var chips = document.querySelectorAll('.chip-row .chip');
+  var cards = document.querySelectorAll('.hub-card');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+      var f = chip.textContent.trim();
+      cards.forEach(function (card) {
+        var show = f === 'Все' || (card.getAttribute('data-types') || '').split(' ').indexOf({
+          'Грузовые': 'gruzovye', 'Опасные грузы': 'opasnye',
+          'Пассажирские': 'passazhirskie', 'Агро': 'agro'
+        }[f]) !== -1;
+        card.hidden = !show;
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>

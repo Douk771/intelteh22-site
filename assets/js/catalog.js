@@ -504,6 +504,14 @@
         '<li><span aria-current="page">' + esc(p.name) + '</span></li></ol>';
     }
     document.title = p.name + ' — купить, установить | ООО «Интелтех»';
+    var canonical = document.createElement('link');
+    canonical.setAttribute('rel', 'canonical');
+    canonical.setAttribute('href', 'https://intelteh22.ru/oborudovanie/tovar/?m=' + p.slug);
+    document.head.appendChild(canonical);
+    var ogUrl = document.createElement('meta');
+    ogUrl.setAttribute('property', 'og:url');
+    ogUrl.setAttribute('content', canonical.getAttribute('href'));
+    document.head.appendChild(ogUrl);
     var metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', p.text);
 
