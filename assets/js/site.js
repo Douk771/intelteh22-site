@@ -300,10 +300,14 @@
   }
 
   function sendLead(form) {
-    /* На сервере появится обработчик POST /api/lead (отправка письма на zakaz@intelteh22.ru
-       через SMTP заказчика, honeypot и проверка скорости отправки). Пока обработчика нет,
-       заявка сохраняется в localStorage и показывается экран «Спасибо». */
+    /* На сервере работает обработчик api/lead (PHP): honeypot, проверка скорости
+       отправки, отбраковка спама со ссылками, письмо на zakaz@intelteh22.ru через
+       SMTP заказчика. Пока обработчика нет, заявка сохраняется в localStorage. */
     var data = new FormData(form);
+    var utm = collectUtm();
+    Object.keys(utm).forEach(function (key) { data.append(key, utm[key]); });
+    data.append('page', window.location.href);
+    data.append('form_started', form.getAttribute('data-form-started') || '');
     var lead = {
       page: window.location.href,
       name: data.get('name'),
@@ -311,7 +315,7 @@
       direction: data.get('direction'),
       vehicles: data.get('vehicles'),
       comment: data.get('comment'),
-      utm: collectUtm(),
+      utm: utm,
       at: new Date().toISOString()
     };
     try {
@@ -334,6 +338,7 @@
 
   function bindLeadForm(form) {
     if (!form) return;
+    form.setAttribute('data-form-started', String(Date.now()));
     var success = document.getElementById(form.getAttribute('data-success-target')) ||
       (form.closest('.modal__dialog') ? modalSuccess : null);
     var errorBox = form.querySelector('[data-form-error]');
