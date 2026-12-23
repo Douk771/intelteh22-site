@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /oborudovanie/tovar/
+Disallow: /api/
+Sitemap: https://intelteh22.ru/sitemap.xml
